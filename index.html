@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileMaster AI — تحويل المستندات في متصفحك</title>
+<meta name="description" content="تحويل PDF وWord وExcel وPowerPoint والصور، واستخراج النصوص العربية والإنجليزية، داخل متصفحك دون رفع ملفاتك إلى أي سيرفر.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 20h14l4 5h10v20H18z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M18 20h14l4 5h10v20H18z" fill="#fff"/></svg>
+    <span class="brand-name">FileMaster <em>AI</em></span>
+  </a>
+  <nav class="nav">
+    <a href="#converter" data-i18n="nav.convert">التحويل</a>
+    <a href="#accuracy" data-i18n="nav.accuracy">نتائج الاختبار</a>
+    <a href="#limits" data-i18n="nav.limits">الحدود</a>
+    <a href="#pricing" data-i18n="nav.pricing">الأسعار</a>
+    <a href="#faq" data-i18n="nav.faq">أسئلة</a>
+  </nav>
+  <div class="top-actions">
+    <button id="langBtn" class="btn ghost" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <h1 data-i18n="hero.title">حوّل مستنداتك داخل متصفحك</h1>
+  <p class="lede" data-i18n="hero.lede">PDF وWord وExcel وPowerPoint والصور، مع الحفاظ على العربية والإنجليزية والأرقام والجداول. الملفات لا تُرفع إلى أي سيرفر — التحويل يحدث على جهازك.</p>
+  <div class="badges">
+    <span class="badge"><span class="dot"></span><span data-i18n="hero.b1">لا رفع للملفات</span></span>
+    <span class="badge"><span class="dot"></span><span data-i18n="hero.b2">مجاني الآن</span></span>
+    <span class="badge"><span class="dot"></span><span data-i18n="hero.b3">عربي / English</span></span>
+  </div>
+  <p class="hero-note" data-i18n="hero.note">أول تحويل لملف كبير قد يستغرق بعض الثواني لأنه يحمّل محرّك التحويل مرة واحدة.</p>
+</section>
+
+<section id="converter" class="card converter">
+  <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
+    <div class="drop-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+    <p class="drop-title" data-i18n="drop.title">اسحب الملفات هنا أو اضغط للاختيار</p>
+    <p class="drop-hint" id="dropHint" data-i18n="drop.hint">PDF, DOCX, XLSX, PPTX, JPG, PNG — حتى 5 ملفات في المرة</p>
+    <input type="file" id="fileInput" multiple accept=".pdf,.docx,.xlsx,.pptx,.jpg,.jpeg,.png,.webp" hidden>
+  </div>
+
+  <div class="queue" id="queue" hidden></div>
+
+  <div class="controls">
+    <label class="field">
+      <span data-i18n="controls.target">حوّل إلى</span>
+      <select id="target" disabled></select>
+    </label>
+    <label class="field" id="ocrLangField" hidden>
+      <span data-i18n="controls.ocrLang">لغة التعرف</span>
+      <select id="ocrLang">
+        <option value="ara+eng">العربية + English</option>
+        <option value="ara">العربية</option>
+        <option value="eng">English</option>
+      </select>
+    </label>
+    <label class="field" id="dpiField" hidden>
+      <span data-i18n="controls.dpi">جودة الصور</span>
+      <select id="dpi">
+        <option value="150">150 DPI</option>
+        <option value="200" selected>200 DPI</option>
+        <option value="300">300 DPI</option>
+      </select>
+    </label>
+    <button id="convertBtn" class="btn primary" disabled data-i18n="controls.go">ابدأ التحويل</button>
+    <button id="clearBtn" class="btn ghost" type="button" data-i18n="controls.clear">مسح</button>
+  </div>
+
+  <div class="progress" id="progress" hidden>
+    <div class="bar"><span id="barFill"></span></div>
+    <p id="progressText" class="progress-text"></p>
+  </div>
+
+  <div class="results" id="results"></div>
+</section>
+
+<section id="accuracy" class="card">
+  <h2 data-i18n="acc.title">نتائج اختبار الدقة (قياس حقيقي)</h2>
+  <p class="muted" data-i18n="acc.lede">هذه الأرقام من اختبارات آلية على ملفات عربية وإنجليزية وجداول وأرقام حقيقية. لا توجد نتائج مُفبركة.</p>
+  <div id="accuracyBody" class="acc-body"><p class="muted" data-i18n="acc.loading">جارٍ التحميل…</p></div>
+</section>
+
+<section id="limits" class="card">
+  <h2 data-i18n="lim.title">ما يعمل فعلياً وما لا يعمل</h2>
+  <div class="table-wrap">
+    <table class="limits-table">
+      <thead><tr><th data-i18n="lim.th1">التحويل</th><th data-i18n="lim.th2">الحالة</th><th data-i18n="lim.th3">ملاحظة صريحة</th></tr></thead>
+      <tbody id="limitsBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section id="pricing" class="card">
+  <h2 data-i18n="price.title">الأسعار</h2>
+  <div class="plans">
+    <div class="plan">
+      <h3 data-i18n="price.free">الخطة المجانية</h3>
+      <p class="price">0</p>
+      <ul>
+        <li data-i18n="price.f1">10 تحويلات يومياً</li>
+        <li data-i18n="price.f2">ملف حتى 25 ميجابايت</li>
+        <li data-i18n="price.f3">3 عمليات OCR يومياً</li>
+        <li data-i18n="price.f4">كل أنواع التحويل المتاحة</li>
+      </ul>
+      <p class="muted small" data-i18n="price.fnote">الحدود تُطبَّق داخل المتصفح. الحماية الحقيقية للملفات هي أن الملف لا يترك جهازك.</p>
+    </div>
+    <div class="plan disabled">
+      <h3 data-i18n="price.pro">الخطة المدفوعة</h3>
+      <p class="price">—</p>
+      <ul>
+        <li data-i18n="price.p1">غير متاحة للشراء بعد</li>
+        <li data-i18n="price.p2">لا توجد وسيلة دفع موصولة</li>
+        <li data-i18n="price.p3">لن تُخصم أي مبالغ قبل إعلان السعر بوضوح</li>
+      </ul>
+      <p class="muted small" data-i18n="price.pnote">لن أفتح باقات مدفوعة قبل دراسة أسعار المنافسين وربط وسيلة دفع. أي رسوم ستُعلن قبل الدفع.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="card">
+  <h2 data-i18n="faq.title">أسئلة متكررة</h2>
+  <div id="faqBody" class="faq"></div>
+</section>
+
+<section id="history" class="card">
+  <div class="row between">
+    <h2 data-i18n="hist.title">سجل التحويلات</h2>
+    <button id="histClear" class="btn ghost" type="button" data-i18n="hist.clear">مسح السجل</button>
+  </div>
+  <p class="muted small" data-i18n="hist.note">يُحفظ في متصفحك فقط، ويُحذف تلقائياً بعد ساعة.</p>
+  <div id="historyBody"></div>
+</section>
+
+</main>
+
+<footer>
+  <p data-i18n="foot.owner">FileMaster AI — مشروع مملوك لصهيب إبراهيم.</p>
+  <p class="muted small" data-i18n="foot.stack">يعمل بمكتبات مفتوحة المصدر داخل المتصفح: PDF.js, SheetJS, docx, mammoth, PptxGenJS, Tesseract.js, pdf-lib, jsPDF.</p>
+</footer>
+
+<script src="vendor/jszip/jszip.min.js"></script>
+<script src="vendor/xlsx/xlsx.full.min.js"></script>
+<script src="vendor/docx/docx.iife.js"></script>
+<script src="vendor/mammoth/mammoth.browser.min.js"></script>
+<script src="vendor/pptxgen/pptxgen.bundle.js"></script>
+<script src="vendor/jspdf/jspdf.umd.min.js"></script>
+<script src="vendor/html2canvas/html2canvas.min.js"></script>
+<script src="vendor/pdflib/pdf-lib.min.js"></script>
+<script src="vendor/tesseract/tesseract.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

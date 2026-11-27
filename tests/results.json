@@ -1,0 +1,146 @@
+{
+  "generatedAt": "2026-11-27T08:05:24.563Z",
+  "kpis": [
+    {
+      "label": "PDF→Excel cells",
+      "labelAr": "خلايا PDF→Excel",
+      "value": "100.0%"
+    },
+    {
+      "label": "Numbers preserved",
+      "labelAr": "الأرقام محفوظة",
+      "value": "100%"
+    },
+    {
+      "label": "Arabic text (Word)",
+      "labelAr": "النص العربي (Word)",
+      "value": "77.5%"
+    },
+    {
+      "label": "English text (Word)",
+      "labelAr": "النص الإنجليزي (Word)",
+      "value": "100.0%"
+    },
+    {
+      "label": "OCR word accuracy",
+      "labelAr": "دقة كلمات OCR",
+      "value": "92.6%"
+    }
+  ],
+  "tests": [
+    {
+      "name": "PDF→Excel: Arabic/English table cells",
+      "nameAr": "PDF→Excel: خلايا جدول عربي/إنجليزي",
+      "metric": "cells exact",
+      "value": "100.0%",
+      "detail": "30/30 cells · 124ms",
+      "pass": true
+    },
+    {
+      "name": "PDF→Excel: number preservation",
+      "nameAr": "PDF→Excel: حفظ الأرقام",
+      "metric": "numbers intact",
+      "value": "100.0%",
+      "detail": "17/17",
+      "pass": true
+    },
+    {
+      "name": "PDF→Excel: leading zeros kept as text",
+      "nameAr": "PDF→Excel: الأصفار البادئة كنص",
+      "metric": "leading-zero cells",
+      "value": "5",
+      "detail": "expected 4 (0012,0013,0045,0100,0007 style)",
+      "pass": true
+    },
+    {
+      "name": "PDF→Word: English text fidelity",
+      "nameAr": "PDF→Word: دقة النص الإنجليزي",
+      "metric": "char similarity",
+      "value": "100.0%",
+      "detail": "200 chars out",
+      "pass": true
+    },
+    {
+      "name": "PDF→Word: numbers unchanged",
+      "nameAr": "PDF→Word: الأرقام كما هي",
+      "metric": "tokens found",
+      "value": "6/6",
+      "detail": "1,234,567.89 0042 2026-10-14 0042.50 4,500 0.05%",
+      "pass": true
+    },
+    {
+      "name": "PDF→Word: Arabic text fidelity",
+      "nameAr": "PDF→Word: دقة النص العربي",
+      "metric": "char similarity",
+      "value": "77.5%",
+      "detail": "reversed-hypothesis similarity 15.7%",
+      "pass": false
+    },
+    {
+      "name": "PDF→Word: Arabic not reversed",
+      "nameAr": "PDF→Word: الحروف غير معكوسة",
+      "metric": "forward vs reversed",
+      "value": "forward wins",
+      "detail": "forward 77.5% vs reversed 15.7%",
+      "pass": true
+    },
+    {
+      "name": "PDF→Word: Arabic-table numbers",
+      "nameAr": "PDF→Word: أرقام الجدول العربي",
+      "metric": "tokens found",
+      "value": "8/9",
+      "detail": "0012 0013 0045 0100 0007 250.00 1200.00 0.99",
+      "pass": true
+    },
+    {
+      "name": "Excel→CSV: leading zeros preserved",
+      "nameAr": "Excel→CSV: حفظ الأصفار",
+      "metric": "codes found",
+      "value": "4/4",
+      "detail": "0012 0045 0007 0100",
+      "pass": true
+    },
+    {
+      "name": "Word→text: Arabic read",
+      "nameAr": "Word→نص: قراءة العربية",
+      "metric": "char similarity",
+      "value": "92.4%",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "name": "Edited grid → XLSX",
+      "nameAr": "الشبكة المعدّلة → XLSX",
+      "metric": "text zeros survive edit",
+      "value": "yes",
+      "detail": "[\"0012\",\"لوحة\",\"250\"]",
+      "pass": true
+    },
+    {
+      "name": "OCR: Arabic paragraph words",
+      "nameAr": "OCR: كلمات الفقرة العربية",
+      "metric": "word recall",
+      "value": "85.2%",
+      "detail": "confidence 87.0 · 1225ms",
+      "pass": true
+    },
+    {
+      "name": "OCR: English paragraph words",
+      "nameAr": "OCR: كلمات الفقرة الإنجليزية",
+      "metric": "word recall",
+      "value": "100.0%",
+      "detail": "",
+      "pass": true
+    },
+    {
+      "name": "OCR: digits on a scan",
+      "nameAr": "OCR: الأرقام على مسح",
+      "metric": "order codes read",
+      "value": "3/5",
+      "detail": "0012 0013 0045",
+      "pass": true
+    }
+  ],
+  "passCount": 13,
+  "totalCount": 14
+}
