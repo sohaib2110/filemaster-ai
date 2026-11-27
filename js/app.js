@@ -343,7 +343,8 @@ const LIMITS = {
     ['معاينة قبل/بعد', 'ok', 'معاينة PDF والصور مباشرة في الصفحة.'],
     ['حذف الملفات تلقائياً', 'ok', 'لا يوجد سيرفر: الملف يبقى في ذاكرة المتصفح، والسجل يُحذف بعد ساعة.'],
     ['ملفات ضخمة (100+ ميجا)', 'no', 'حد المتصفح 25 ميجابايت للملف. أكبر من ذلك يحتاج سيرفر مدفوع.'],
-    ['دقة تخطيط مطابقة 100%', 'no', 'غير ممكنة بدون محرك مكتبي كامل (LibreOffice) على سيرفر. المتصفح يقارب ولا يطابق.']
+    ['دقة تخطيط مطابقة 100%', 'no', 'غير ممكنة بدون محرك مكتبي كامل (LibreOffice) على سيرفر. المتصفح يقارب ولا يطابق.'],
+    ['PDF مطبوع من كروم/سفاري', 'partial', 'قد يخرج ترتيب الكلمات العربية مبعثراً لأن الملف نفسه يخزّن الحروف بترتيب بصري. ملفات Word وLibreOffice تُستخرج سليمة.']
   ],
   en: [
     ['PDF → Excel (Arabic/English)', 'ok', 'Works on tables with clear columns. Borderless or merged tables may need edits in the editable grid.'],
@@ -361,7 +362,8 @@ const LIMITS = {
     ['Before/after preview', 'ok', 'PDF and image results preview in the page.'],
     ['Automatic file deletion', 'ok', 'There is no server: files stay in browser memory, history is deleted after one hour.'],
     ['Very large files (100+ MB)', 'no', 'Browser limit is 25 MB per file. Bigger needs a paid server.'],
-    ['100% identical layout', 'no', 'Not possible without a full office engine (LibreOffice) on a server. The browser approximates.']
+    ['100% identical layout', 'no', 'Not possible without a full office engine (LibreOffice) on a server. The browser approximates.'],
+    ['PDF printed from Chrome/Safari', 'partial', 'Arabic word order can come out scrambled because the PDF stores glyphs in visual order. Word/LibreOffice PDFs extract cleanly.']
   ]
 };
 

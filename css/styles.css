@@ -131,3 +131,9 @@ footer{text-align:center;padding:2rem 1rem 3rem;color:var(--muted);font-size:.85
 @keyframes spin{to{transform:rotate(360deg)}}
 .err{color:var(--bad);font-size:.88rem}
 .okline{color:var(--ok);font-size:.88rem}
+
+@media(max-width:560px){
+  .nav{display:none}
+  .topbar{padding:.6rem 1rem}
+  .brand-name{font-size:1rem}
+}
