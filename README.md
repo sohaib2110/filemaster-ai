@@ -1,4 +1,4 @@
-# FileMaster AI
+# sohaib
 
 Document conversion that runs entirely in the browser. Files are never uploaded to a server.
 
@@ -42,3 +42,7 @@ Static site, no build step, no server: PDF.js, SheetJS, docx, mammoth, PptxGenJS
 ## Ownership
 
 Code and content belong to Suhaib Ibrahim. No paid services are used.
+
+## Offline (PWA)
+
+After the first visit the whole app (all libraries, Arabic + English OCR data) is cached by a service worker. Later it opens and converts with no internet. Install it from the browser menu ("Install app" / "Add to Home screen").

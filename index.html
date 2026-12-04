@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FileMaster AI — تحويل المستندات في متصفحك</title>
+<title>sohaib — تحويل المستندات بدون إنترنت</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1020">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="description" content="تحويل PDF وWord وExcel وPowerPoint والصور، واستخراج النصوص العربية والإنجليزية، داخل متصفحك دون رفع ملفاتك إلى أي سيرفر.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M18 20h14l4 5h10v20H18z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/styles.css">
@@ -13,7 +16,7 @@
 <header class="topbar">
   <a class="brand" href="#top">
     <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#4f46e5"/><path d="M18 20h14l4 5h10v20H18z" fill="#fff"/></svg>
-    <span class="brand-name">FileMaster <em>AI</em></span>
+    <span class="brand-name">sohaib</span>
   </a>
   <nav class="nav">
     <a href="#converter" data-i18n="nav.convert">التحويل</a>
@@ -23,6 +26,8 @@
     <a href="#faq" data-i18n="nav.faq">أسئلة</a>
   </nav>
   <div class="top-actions">
+    <span id="netBadge" class="net-badge" role="status"></span>
+    <button id="installBtn" class="btn primary" type="button" hidden data-i18n="pwa.install">تثبيت التطبيق</button>
     <button id="langBtn" class="btn ghost" type="button" aria-label="Switch language">EN</button>
   </div>
 </header>
@@ -143,10 +148,11 @@
 </main>
 
 <footer>
-  <p data-i18n="foot.owner">FileMaster AI — مشروع مملوك لصهيب إبراهيم.</p>
+  <p data-i18n="foot.owner">sohaib — محوّل مستندات يعمل بدون إنترنت.</p>
   <p class="muted small" data-i18n="foot.stack">يعمل بمكتبات مفتوحة المصدر داخل المتصفح: PDF.js, SheetJS, docx, mammoth, PptxGenJS, Tesseract.js, pdf-lib, jsPDF.</p>
 </footer>
 
+<script src="js/pwa.js" defer></script>
 <script src="vendor/jszip/jszip.min.js"></script>
 <script src="vendor/xlsx/xlsx.full.min.js"></script>
 <script src="vendor/docx/docx.iife.js"></script>
