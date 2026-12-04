@@ -219,6 +219,50 @@ export async function ocrWords(image, lang, logger) {
   return words;
 }
 
+// Free image clean-up before OCR: upscale small images, grayscale, stretch contrast, light sharpen.
+export function prepForOcr(bmp) {
+  const long = Math.max(bmp.width, bmp.height);
+  const k = long < 2000 ? Math.min(3, 2400 / long) : long > 4200 ? 4200 / long : 1;
+  const w = Math.round(bmp.width * k), h = Math.round(bmp.height * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(bmp, 0, 0, w, h);
+  const im = g.getImageData(0, 0, w, h), d = im.data, hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) { const y = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; d[i] = y; hist[y]++; }
+  const n = w * h; let lo = 0, hi = 255, a = 0;
+  for (; lo < 255; lo++) { a += hist[lo]; if (a > n * 0.01) break; }
+  a = 0; for (; hi > 0; hi--) { a += hist[hi]; if (a > n * 0.01) break; }
+  if (hi - lo < 40) { lo = 0; hi = 255; }
+  const sc = 255 / (hi - lo);
+  for (let i = 0; i < d.length; i += 4) { let v = (d[i] - lo) * sc; v = v < 0 ? 0 : v > 255 ? 255 : v; d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+  // remove long table rules (thin dark lines) so they are not read as characters
+  const TH = 140, dark = (x, y) => d[(y * w + x) * 4] < TH;
+  const minH = Math.max(40, w * 0.04), minV = Math.max(60, h * 0.035);
+  for (let y = 0; y < h; y++) {
+    let x = 0;
+    while (x < w) {
+      if (!dark(x, y)) { x++; continue; }
+      let e = x; while (e < w && dark(e, y)) e++;
+      if (e - x >= minH) for (let k = x; k < e; k++) { d[(y * w + k) * 4] = 255; }
+      x = e;
+    }
+  }
+  for (let x = 0; x < w; x++) {
+    let y = 0;
+    while (y < h) {
+      if (!dark(x, y)) { y++; continue; }
+      let e = y; while (e < h && dark(x, e)) e++;
+      if (e - y >= minV) for (let k = y; k < e; k++) { d[(k * w + x) * 4] = 255; }
+      y = e;
+    }
+  }
+  for (let i = 0; i < d.length; i += 4) { d[i + 1] = d[i + 2] = d[i]; }
+  g.putImageData(im, 0, 0);
+  return c;
+}
+
 export async function ocrDocument(file, kind, lang, cb = () => {}) {
   const notes = [];
   const langUsed = lang || 'ara+eng';
@@ -233,10 +277,7 @@ export async function ocrDocument(file, kind, lang, cb = () => {}) {
     }
   } else {
     const bmp = await createImageBitmap(file);
-    const canvas = document.createElement('canvas');
-    canvas.width = bmp.width; canvas.height = bmp.height;
-    canvas.getContext('2d').drawImage(bmp, 0, 0);
-    images.push(canvas);
+    images.push(prepForOcr(bmp));
   }
 
   const worker = await getOcrWorker(langUsed, m => {

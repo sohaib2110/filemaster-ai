@@ -328,6 +328,7 @@ async function renderHistory() {
 /* ---------------- static sections ---------------- */
 const LIMITS = {
   ar: [
+    ['العمل بدون إنترنت', 'ok', 'بعد أول زيارة (تحتاج إنترنت لتحميل نحو 16 ميجابايت مرة واحدة) يعمل كل التحويل بدون إنترنت، بما فيه OCR عربي وإنجليزي. ثبّته من قائمة المتصفح.'],
     ['PDF → Excel (عربي/إنجليزي)', 'ok', 'يعمل مع الجداول ذات الأعمدة الواضحة. الجداول بدون خطوط أو المدمجة قد تحتاج تعديل في الشبكة القابلة للتحرير.'],
     ['PDF → Word', 'ok', 'نص قابل للتحرير مع الفقرات والخط العريض والمائل والحجم. التخطيط ليس مطابقاً تماماً، والصفحات الممسوحة تُدرج كصور.'],
     ['Word → PDF', 'partial', 'الـ PDF صور عالية الدقة: الشكل صحيح والعربية سليمة، لكن النص غير قابل للتحديد. للنسخة القابلة للتحديد استخدم الطباعة ← حفظ كـ PDF.'],
@@ -347,6 +348,7 @@ const LIMITS = {
     ['PDF مطبوع من كروم/سفاري', 'partial', 'قد يخرج ترتيب الكلمات العربية مبعثراً لأن الملف نفسه يخزّن الحروف بترتيب بصري. ملفات Word وLibreOffice تُستخرج سليمة.']
   ],
   en: [
+    ['Offline use', 'ok', 'After the first visit (needs internet once to download about 16 MB) every conversion works offline, including Arabic and English OCR. Install it from the browser menu.'],
     ['PDF → Excel (Arabic/English)', 'ok', 'Works on tables with clear columns. Borderless or merged tables may need edits in the editable grid.'],
     ['PDF → Word', 'ok', 'Editable text with paragraphs, bold/italic and size. Layout is close, not identical; scanned pages are embedded as images.'],
     ['Word → PDF', 'partial', 'The PDF is high-resolution images: the look and Arabic are right, but text is not selectable. For selectable text use Print → Save as PDF.'],

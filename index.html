@@ -27,7 +27,7 @@
   </nav>
   <div class="top-actions">
     <span id="netBadge" class="net-badge" role="status"></span>
-    <button id="installBtn" class="btn primary" type="button" hidden data-i18n="pwa.install">تثبيت التطبيق</button>
+    <button id="installBtn" class="btn primary" type="button" hidden data-i18n="pwa.install">تثبيت</button>
     <button id="langBtn" class="btn ghost" type="button" aria-label="Switch language">EN</button>
   </div>
 </header>
@@ -35,6 +35,7 @@
 <main id="top">
 
 <section class="hero">
+  <span class="eyebrow" data-i18n="hero.eyebrow">يعمل بدون إنترنت · بدون رفع</span>
   <h1 data-i18n="hero.title">حوّل مستنداتك داخل متصفحك</h1>
   <p class="lede" data-i18n="hero.lede">PDF وWord وExcel وPowerPoint والصور، مع الحفاظ على العربية والإنجليزية والأرقام والجداول. الملفات لا تُرفع إلى أي سيرفر — التحويل يحدث على جهازك.</p>
   <div class="badges">
@@ -42,10 +43,10 @@
     <span class="badge"><span class="dot"></span><span data-i18n="hero.b2">مجاني الآن</span></span>
     <span class="badge"><span class="dot"></span><span data-i18n="hero.b3">عربي / English</span></span>
   </div>
-  <p class="hero-note" data-i18n="hero.note">أول تحويل لملف كبير قد يستغرق بعض الثواني لأنه يحمّل محرّك التحويل مرة واحدة.</p>
 </section>
 
 <section id="converter" class="card converter">
+  <ol class="steps" aria-hidden="true"><li class="on" id="st1"><b>1</b><span data-i18n="step.1">الملف</span></li><li id="st2"><b>2</b><span data-i18n="step.2">الصيغة</span></li><li id="st3"><b>3</b><span data-i18n="step.3">التحويل</span></li></ol>
   <div class="drop" id="drop" tabindex="0" role="button" aria-describedby="dropHint">
     <div class="drop-icon"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
     <p class="drop-title" data-i18n="drop.title">اسحب الملفات هنا أو اضغط للاختيار</p>
@@ -56,8 +57,9 @@
   <div class="queue" id="queue" hidden></div>
 
   <div class="controls">
-    <label class="field">
+    <label class="field wide">
       <span data-i18n="controls.target">حوّل إلى</span>
+      <div id="chips" class="chips" role="radiogroup"></div>
       <select id="target" disabled></select>
     </label>
     <label class="field" id="ocrLangField" hidden>
@@ -153,6 +155,7 @@
 </footer>
 
 <script src="js/pwa.js" defer></script>
+<script src="js/ui.js" defer></script>
 <script src="vendor/jszip/jszip.min.js"></script>
 <script src="vendor/xlsx/xlsx.full.min.js"></script>
 <script src="vendor/docx/docx.iife.js"></script>
